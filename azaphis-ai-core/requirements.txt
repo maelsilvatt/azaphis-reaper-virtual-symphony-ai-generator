@@ -1,0 +1,28 @@
+# --- Core Bot & Scraper ---
+python-dotenv==1.0.0
+playwright==1.40.0
+beautifulsoup4==4.12.2
+soupsieve==2.8.4
+yt-dlp==2026.3.17
+libsql-client>=0.1.0
+dotenv
+telebot
+pdfplumber
+
+# --- Messageria ---
+redis>=5.0.0
+
+# --- Network & Utils ---
+urllib3==2.7.0
+certifi==2026.5.20
+idna==3.16
+charset-normalizer==3.4.7
+cffi==2.0.0
+greenlet==3.0.1
+pycparser==3.0
+pyee==11.0.1
+
+# --- CI/CD & Testing ---
+pytest
+black
+flake8

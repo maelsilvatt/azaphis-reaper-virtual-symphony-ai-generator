@@ -1,0 +1,39 @@
+services:
+  azaphis-ai-core:
+    container_name: azaphis-core
+    image: azaphis-ai-core:latest
+    build:
+      context: ./azaphis-ai-core
+    restart: unless-stopped    
+    env_file:
+      - ./azaphis-ai-core/.env
+
+  azaphis-ai-worker:
+    container_name: azaphis-worker
+    image: azaphis-ai-worker:latest
+    build:
+      context: ./azaphis-ai-worker
+    restart: unless-stopped
+    env_file:
+      - ./azaphis-ai-worker/.env
+    # Required for heavy AI audio processing workloads. 
+    # Device pass-through is configured to allocate all available Nvidia GPUs to prevent bottlenecking the worker queue.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+  stein-chords-frontend:
+    container_name: frontend
+    image: stein-chords-frontend:dev
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev       
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app        
+      - /app/node_modules      
+    ports:
+      - "8080:8080" 

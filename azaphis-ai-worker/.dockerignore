@@ -1,0 +1,32 @@
+# 1. Secrets and Environment (CRITICAL)
+.env
+.env.example
+
+
+# 2. Git & Repository Metadata
+.git
+.gitignore
+.dockerignore
+README.md
+
+
+# 3. Python & Virtual Environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+
+# 4. IDEs and Local Development Artifacts
+.vscode/
+.idea/
+
+
+# 5. Local Media & Media Dumps
+*.log
+*.mp3
+*.m4a
+*.wav
+*.pdf
