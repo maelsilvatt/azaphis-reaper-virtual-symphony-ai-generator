@@ -1,11 +1,11 @@
-# Azaphis Reaper Virtual Symphony AI Generator
+# Azaphis Reaper Multi Track AI Generator
 
 ![Engine](https://img.shields.io/badge/Engine-Azaphis_Reaper-orange?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Architecture-Hexagonal-blue?style=for-the-badge)
 ![Worker Pattern](https://img.shields.io/badge/Worker_Pattern-Pipes_&_Filters-purple?style=for-the-badge)
 ![Frontend](https://img.shields.io/badge/Frontend-Stein_Chords_SPA-emerald?style=for-the-badge)
 
-Azaphis Reaper VS AI Generator is an advanced orchestration engine designed to automate the extraction, processing, and generation of musical assets. It intercepts standard chord links, scrapes metadata, cleans structural text, generates printable PDF chord sheets, parses setlists, and enqueues backing track (VS) generation requests.
+Azaphis Reaper VS AI Generator is an orchestration platform designed to automate the extraction, processing, and generation of musical assets. It intercepts standard chord links, scrapes metadata, cleans structural text, generates printable PDF chord sheets, parses setlists, and enqueues backing track generation requests.
 
 ---
 
@@ -94,7 +94,7 @@ graph TD
 
 ---
 
-## Azaphis Virtual Symphony (VS) Background Worker
+## Azaphis Multi Track Background Worker
 
 While the Core Application is Hexagonal, the asynchronous background worker (`pipeline_service`) implements a **Pipes and Filters** processing style. Once a task payload is dequeued from Redis, the audio asset and its extracted text flow through a strict pipeline of transformations and ML inference.
 
@@ -268,7 +268,7 @@ python main.py
 
 * **Process a Song:** Send a link to the bot with a channel flag.
 `http://localhost:8080/?song=golden-hour --channel pop`
-* **Generate Only Backing Track (VS):**
+* **Generate Only Backing Track:**
 `http://localhost:8080/?song=golden-hour --vs`
 * **Generate a Setlist:**
 `/setlist Sunday Group A: Golden Hour, Ocean Breeze`
